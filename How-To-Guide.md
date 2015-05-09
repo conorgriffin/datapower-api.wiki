@@ -9,12 +9,17 @@ Use your IDE to clone the project from GitHub or use the Git command-line client
 `git clone https://github.com/conorgriffin/datapower-api.git`
 
 ### Add the files from the version of firmware you're using
-From the appliance, download all files in the `store:///` directory with the prefix `xml-mgmt` and place them inside the project directory `src/main/wsdl`.  This project was used with DataPower Firmware version 7.1.0.4 and under that version the following files had that prefix.  **Note:** You may exclude the files with the `2004` version of the xsd/wsdl files as these are for backward compatibility.
+From the appliance, download all files in the `store:///` directory with the prefix `xml-mgmt` and place them inside the project directory `src/main/wsdl`.  This project was used with DataPower Firmware version 7.1.0.4 and under that version the following files had that prefix.  
 * xml-mgmt-b2b.xsd
 * xml-mgmt-base.xsd
 * xml-mgmt-ops.xsd
 * xml-mgmt.wsdl
-* xml-mgmt.xsd
+* xml-mgmt.xsd  
+
+**Note:** You may exclude the files with `-2004` in their name as these are for backward compatibility with old versions.
+
+Here's a screenshot of the relevant directory listing from the `store:///` directory on the 7.1.0.4 firmware.  
+![Directory Listing](http://i.imgur.com/fgABGQT.png)
 
 ### Customise the project
 The project currently references IBM DataPower firmware version 7.1.0.4.  If you are building a jar for any other firmware version you need to make a couple of changes as follows:  
@@ -28,7 +33,10 @@ Now that you have downloaded the project and copied the files from the IBM DataP
 
 You can do this in your IDE if it supports Maven or you can do it at the command line as follows:  
 
-`mvn clean package`
+`mvn clean package`  
+
+### Issues
+If you follow the instructions above and use the wsdl/xsd files from the 7.1.0.4 firmware you should not have any issues.  However, if you use a different version of firmware you may get some errors during the build process.  This will most likely be due to changes in the wsdl/xsd files for the specific version of firmware you're using.  You may need to modify the `src/wsdl/bindings.xml` file to resolve any issues you come across.  There are already a number of bindings specified in that file for the 7.1.0.4 firmware version.  To see a sample of the kinds of errors you may encounter you can remove some/all of the entries in that file and rebuild as described in the *Build* section above.  Tackling specifics around this is beyond the scope of this guide.
 
 ### Results
 The build should produce a jar file under the project directory `target` named `datapower-api-7.1.0.4.jar`.  If you customised the version string because you were building for another DataPower firmware version then obviously the version strings will be different.  The Maven `package` command above will generate two source packages under the `src` directory in the project containing all the java classes built from the WSDL file.  These are the building blocks that you can combine to perform any sequence of administrative actions you need on DataPower appliances.  You can run the jar file with the command below to verify which version of firmware it was built for:  
