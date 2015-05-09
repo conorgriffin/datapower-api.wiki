@@ -1,10 +1,11 @@
 ### Requirements
-You must have access to a DataPower (physical or virtual) appliance as you must use the wsdl and xsd files provided by IBM which I cannot include in the project due to their licensing.
-Git must be installed on your machine (or you can use an alternative method to get a copy of the project).
-Maven must be installed on your machine.
+* You must have access to a DataPower (physical or virtual) appliance as you must use the wsdl and xsd files provided by IBM which I cannot include in the project due to their licensing.
+* Git must be installed on your machine (or you can use an alternative method to get a copy of the project).
+* Maven must be installed on your machine.
 
 ### Clone the project with Git
-Use your IDE to clone the project from GitHub or use the Git command-line client as shown below.  This will create a directory called 'datapower-api' in your current directory and will clone the project into that directory.    
+Use your IDE to clone the project from GitHub or use the Git command-line client as shown below.  This will create a directory called 'datapower-api' in your current directory and will clone the project into that directory.   
+ 
 `git clone https://github.com/conorgriffin/datapower-api.git`
 
 ### Add the files from the version of firmware you're using
@@ -26,8 +27,10 @@ Now that you have downloaded the project and copied the files from the IBM DataP
 * package  
 
 You can do this in your IDE if it supports Maven or you can do it at the command line as follows:  
+
 `mvn clean package`
 
 ### Results
 The build should produce a jar file under the project directory `target` named `datapower-api-7.1.0.4.jar`.  If you customised the version string because you were building for another DataPower firmware version then obviously the version strings will be different.  The Maven `package` command above will generate two source packages under the `src` directory in the project containing all the java classes built from the WSDL file.  These are the building blocks that you can combine to perform any sequence of administrative actions you need on DataPower appliances.  You can run the jar file with the command below to verify which version of firmware it was built for:  
+
 `java -jar datapower-api-7.1.0.4.jar`
