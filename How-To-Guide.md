@@ -41,4 +41,5 @@ If you follow the instructions above and use the wsdl/xsd files from the 7.1.0.4
 ### Results
 The build should produce a jar file under the project directory `target` named `datapower-api-7.1.0.4.jar`.  If you customised the version string because you were building for another DataPower firmware version then obviously the version strings will be different.  The Maven `package` command above will generate two source packages under the `src` directory in the project containing all the java classes built from the WSDL file.  These are the building blocks that you can combine to perform any sequence of administrative actions you need on DataPower appliances.  You can run the jar file with the command below to verify which version of firmware it was built for:  
 
-`java -jar datapower-api-7.1.0.4.jar`
+`conor@macbook:~/git/datapower/datapower-api $ java -jar target/datapower-api-7.1.0.4.jar `  
+`Compiled from DataPower firmware version 7.1.0.4`  
