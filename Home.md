@@ -1,3 +1,3 @@
 This wiki will explain how to download this project and run it to generate Java classes for managing [IBM DataPower appliances](http://www-03.ibm.com/software/products/en/ibm-datapower-gateways) via their XML Management Interface.  This project produces a jar file which contains all the Java classes required to interact with the DataPower XML Management API.  This jar can then be included as a dependency in other Java projects which can leverage the classes to perform actions on DataPower appliances.  
 
-See the [How To Guide](https://github.com/conorgriffin/datapower-api/wiki/How-To) page for the details on how to download, customise and build this project.
+See the [How To Guide](https://github.com/conorgriffin/datapower-api/wiki/How-To-Guide) page for the details on how to download, customise and build this project.
