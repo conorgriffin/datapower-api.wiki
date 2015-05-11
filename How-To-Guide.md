@@ -20,9 +20,8 @@ From the appliance, download all files in the `store:///` directory with the pre
 * xml-mgmt.xsd  
 
 ### Customise the project
-The project currently references IBM DataPower firmware version 7.1.0.4.  If you are building a jar for any other firmware version you need to make a couple of changes as follows:  
-* Update the version string in the `com.datapower.GetVersionInfo` main method to reference the correct version so that when the jar is executed it will report the version of firmware it was built to support.  
-* Update the version in the `pom.xml` file to reference the correct version so that when the jar is built it will have the correct version name and also if you publish the jar to your local Maven repository you can fetch it by this version number when you use it as a dependency in other projects.
+The project currently references IBM DataPower firmware version 7.1.0.4.  If you are building a jar for any other firmware version you need to make the following change:  
+* Update the project version in the `pom.xml` file to match the version of firmware the WSDL/XSD files are taken from.  This ensures that when the jar is built it will have the correct version in its name and also if you publish the jar to your local Maven repository you can fetch it by this version number when you use it as a dependency in other projects.
 
 ### Build the Java classes
 Now that you have downloaded the project and copied the files from the IBM DataPower appliance into the correct directory, you just need to run a Maven build with the following goals:
